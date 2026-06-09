@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Nexus Canvas – Group E Student Academic Hub with Library, Grades, Timetable & Settings" />
+    <title>Nexus Canvas – Student Academic Hub</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%236366f1'/><text y='24' x='5' font-size='22' font-family='sans-serif' font-weight='900' fill='white'>N</text></svg>" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="false"></div>
+
+    <div class="modal-backdrop" id="courseDetailModal" role="dialog" aria-modal="true" aria-labelledby="course-detail-title">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="course-detail-title"><i class="fas fa-book-open" style="margin-right: 8px; color: var(--primary-light);"></i>Course Details</h2>
+                <button class="modal-close" id="courseDetailClose" aria-label="Close modal">✕</button>
+            </div>
+            <div class="modal-info-row" id="modal-info-row"></div>
+            <div id="modal-topic-section" class="modal-section">
+                <h3><i class="fas fa-pen-to-square" style="margin-right: 8px; color: var(--primary-light);"></i>This Week's Topic (Week 5)</h3>
+                <p id="modal-topic" style="font-size:.85rem;color:var(--text-secondary);line-height:1.5;"></p>
+            </div>
+            <div id="modal-quiz-section" class="modal-section">
+                <h3><i class="fas fa-list-check" style="margin-right: 8px; color: var(--amber);"></i>Available Quizzes</h3>
+                <div id="modal-quizzes"></div>
+            </div>
+            <div id="modal-assignment-section" class="modal-section">
+                <h3><i class="fas fa-clipboard-list" style="margin-right: 8px; color: var(--primary-light);"></i>Take-Home Assignments</h3>
+                <div id="modal-assignments"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="assignmentModal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title"><i class="fas fa-clipboard-list" style="margin-right: 8px; color: var(--primary-light);"></i>Assignment Portal</h2>
+                <button class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
+            </div>
+            <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:1.25rem;">All pending submissions for your enrolled courses.</p>
+            <div class="assignment-list">
+                <div class="assignment-entry urgent-entry">
+                    <strong>Lab 3: Socket Programming Sandbox</strong>
+                    <p>Computer Networks • Mr. Micheal Obiri</p>
+                    <span class="deadline-tag tag-urgent"><i class="fas fa-circle-exclamation" style="margin-right: 6px;"></i>Closes Tonight, 11:59 PM</span>
+                </div>
+                <div class="assignment-entry">
+                    <strong>SQL Query Design Portfolio Submission</strong>
+                    <p>Database Management Systems • Mr. Anthony Sackey</p>
+                    <span class="deadline-tag tag-normal"><i class="fas fa-calendar-days" style="margin-right: 6px;"></i>Due June 08, 2026</span>
+                </div>
+                <div class="assignment-entry">
+                    <strong>OOP Practical – Inheritance & Polymorphism</strong>
+                    <p>Object-Oriented Analysis & Scripting • Prof. E. Anakwa</p>
+                    <span class="deadline-tag tag-normal"><i class="fas fa-calendar-days" style="margin-right: 6px;"></i>Due June 14, 2026</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-shell">
+        <nav class="global-sidebar" aria-label="Main navigation">
+            <a href="#" class="brand-logo" aria-label="Nexus Canvas home">N</a>
+            <div class="nav-cluster" role="tablist" aria-label="Dashboard views">
+                <button class="nav-btn active" role="tab" aria-selected="true" aria-controls="view-dashboard" data-view="dashboard" aria-label="Dashboard" tabindex="0">
+                    <i class="fas fa-house"></i><span class="nav-tooltip">Dashboard</span>
+                </button>
+                <button class="nav-btn" role="tab" aria-selected="false" aria-controls="view-courses" data-view="courses" aria-label="Courses" tabindex="0">
+                    <i class="fas fa-book"></i><span class="nav-tooltip">Courses</span>
+                </button>
+                <button class="nav-btn" role="tab" aria-selected="false" aria-controls="view-timetable" data-view="timetable" aria-label="Timetable" tabindex="0">
+                    <i class="fas fa-calendar-week"></i><span class="nav-tooltip">Timetable</span>
+                </button>
+                <button class="nav-btn" role="tab" aria-selected="false" aria-controls="view-library" data-view="library" aria-label="Library" tabindex="0">
+                    <i class="fas fa-book-open"></i><span class="nav-tooltip">Library</span>
+                </button>
+                <button class="nav-btn" role="tab" aria-selected="false" aria-controls="view-grades" data-view="grades" aria-label="Grades" tabindex="0">
+                    <i class="fas fa-chart-simple"></i><span class="nav-tooltip">Grades</span>
+                </button>
+                <button class="nav-btn" role="tab" aria-selected="false" aria-controls="view-settings" data-view="settings" aria-label="Settings" tabindex="0">
+                    <i class="fas fa-gear"></i><span class="nav-tooltip">Settings</span>
+                </button>
+            </div>
+            <button class="user-avatar" aria-label="User profile: Bismark Boateng" tabindex="0">
+                <img src="https://ui-avatars.com/api/?name=Bismark+Boateng&background=6366f1&color=fff&size=88" alt="Bismark Boateng avatar" loading="lazy" />
+            </button>
+        </nav>
+
+        <main class="main-workspace" id="main-workspace">
+            <header class="workspace-header">
+                <div class="welcome-msg">
+                    <h1>Group E Core Dashboard</h1>
+                    <p>Academic System Interface • Premium View</p>
+                </div>
+                <div class="quick-actions">
+                    <button class="btn btn-secondary" id="sysLogsBtn" aria-label="System logs">System Logs</button>
+                    <button class="btn btn-primary" id="assignmentPortalBtn" aria-label="Open assignment portal">Assignment Portal</button>
+                </div>
+            </header>
+
+            <div id="view-dashboard" class="view active" role="tabpanel">
+                <div class="dashboard-matrix">
+                    <div class="matrix-left">
+                        <section aria-labelledby="timetable-heading">
+                            <div class="section-headline">
+                                <h2 id="timetable-heading">Class Timetable — Group E</h2>
+                                <span class="meta-link" aria-hidden="true">Click a course for details</span>
+                            </div>
+                            <div class="timetable-scroll-wrap" role="region" aria-label="Weekly timetable">
+                                <div class="timetable-inner" id="dashboard-timetable"></div>
+                            </div>
+                        </section>
+                        <section aria-labelledby="courses-heading">
+                            <div class="section-headline">
+                                <h2 id="courses-heading">My Active Courses & Instructors</h2>
+                                <a href="#" class="meta-link">All Modules</a>
+                            </div>
+                            <div class="course-showcase" id="dashboard-courses"></div>
+                        </section>
+                        <section aria-labelledby="notes-heading">
+                            <div class="section-headline"><h2 id="notes-heading">Recent Uploaded Lecturer Notes</h2></div>
+                            <div class="notes-feed" id="notes-feed"></div>
+                        </section>
+                    </div>
+                    <aside class="context-sidebar" aria-label="Widgets and quick info">
+                        <div class="widget" role="region" aria-labelledby="portal-heading">
+                            <h3 id="portal-heading">Assignment Submission Portals</h3>
+                            <ul class="submission-list" id="submission-list"></ul>
+                        </div>
+                        <div class="widget" role="region" aria-labelledby="cal-heading">
+                            <h3 id="cal-heading">School Calendar</h3>
+                            <div class="cal-nav"><span class="cal-month">June 2026</span></div>
+                            <div class="cal-days-header" aria-hidden="true"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+                            <div class="cal-grid" id="calGrid" role="grid" aria-label="June 2026 calendar"></div>
+                            <div class="milestones" aria-label="Academic milestones">
+                                <div class="milestone-item"><span class="milestone-date">Jun 12</span><p>Interim Assessments Lockdown</p></div>
+                                <div class="milestone-item"><span class="milestone-date">Jun 26</span><p>Project Defense Initialization</p></div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+
+            <div id="view-courses" class="view" role="tabpanel">
+                <section aria-labelledby="courses-only-heading">
+                    <div class="section-headline"><h2 id="courses-only-heading">My Active Courses & Instructors</h2><a href="#" class="meta-link">All Modules</a></div>
+                    <div class="course-showcase" id="courses-full"></div>
+                </section>
+            </div>
+
+            <div id="view-timetable" class="view" role="tabpanel">
+                <section aria-labelledby="tt-only-heading">
+                    <div class="section-headline"><h2 id="tt-only-heading">Class Timetable Schedule — Group E</h2><span class="meta-link">Click a course for details</span></div>
+                    <div class="timetable-scroll-wrap" role="region" aria-label="Weekly timetable"><div class="timetable-inner" id="timetable-full"></div></div>
+                </section>
+            </div>
+
+            <div id="view-library" class="view" role="tabpanel">
+                <section aria-labelledby="library-heading">
+                    <div class="section-headline"><h2 id="library-heading"><i class="fas fa-book-open" style="margin-right: 10px; color: var(--primary-light);"></i>Online Library — 5,000+ Books</h2><span class="meta-link" id="lib-total-count">5,200+ titles</span></div>
+                    <div class="library-layout">
+                        <div class="library-sidebar" id="library-sidebar"></div>
+                        <div class="library-main" id="library-main">
+                            <h3 id="lib-section-title">Select a Section</h3>
+                            <p class="cat-subtitle" id="lib-section-subtitle">Browse by category to explore available books</p>
+                            <input type="text" class="book-search" id="book-search" placeholder="🔍 Search books by title or author..." />
+                            <div class="book-grid" id="book-grid"><p style="color:var(--text-muted);text-align:center;padding:3rem;">👈 Select a category from the sidebar to browse books</p></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div id="view-grades" class="view" role="tabpanel">
+                <section aria-labelledby="grades-heading">
+                    <div class="section-headline"><h2 id="grades-heading"><i class="fas fa-chart-simple" style="margin-right: 10px; color: var(--primary-light);"></i>Academic Transcript — Bismark Boateng</h2><span class="meta-link">4th Year • 2nd Semester • 7 Semesters Completed</span></div>
+                    <div class="cumulative-gpa"><div class="cgpa-num" id="cgpa-display">3.52</div><div class="cgpa-label">Cumulative GPA (7 Semesters)</div></div>
+                    <div id="grades-container"></div>
+                </section>
+            </div>
+
+            <div id="view-settings" class="view" role="tabpanel">
+                <section aria-labelledby="settings-heading">
+                    <div class="section-headline"><h2 id="settings-heading"><i class="fas fa-gear" style="margin-right: 10px; color: var(--primary-light);"></i>Settings & Preferences</h2></div>
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <h3><i class="fas fa-circle-half-stroke" style="margin-right: 8px; color: var(--blue);"></i>Appearance</h3>
+                            <div class="toggle-row"><span>Dark Mode</span><label class="toggle-switch"><input type="checkbox" id="darkModeToggle" checked><span class="toggle-slider"></span></label></div>
+                            <label>Color Theme</label>
+                            <div class="theme-dots">
+                                <span class="theme-dot default-dot active-theme" data-theme="default" title="Default Indigo"></span>
+                                <span class="theme-dot ocean-dot" data-theme="ocean" title="Ocean Blue"></span>
+                                <span class="theme-dot sunset-dot" data-theme="sunset" title="Sunset Orange"></span>
+                                <span class="theme-dot emerald-dot" data-theme="emerald" title="Emerald Green"></span>
+                                <span class="theme-dot royal-dot" data-theme="royal" title="Royal Purple"></span>
+                            </div>
+                        </div>
+                        <div class="settings-card">
+                            <h3><i class="fas fa-vault" style="margin-right: 8px; color: var(--primary-light);"></i>Change Password</h3>
+                            <label>Current Password</label><input type="password" id="currentPwd" placeholder="Enter current password" />
+                            <label>New Password</label><input type="password" id="newPwd" placeholder="Enter new password" />
+                            <label>Confirm New Password</label><input type="password" id="confirmPwd" placeholder="Re-enter new password" />
+                            <button class="btn btn-primary" id="changePwdBtn">Update Password</button>
+                        </div>
+                        <div class="settings-card">
+                            <h3><i class="fas fa-user-gear" style="margin-right: 8px; color: var(--pink);"></i>Profile</h3>
+                            <label>Display Name</label><input type="text" value="Bismark Boateng" />
+                            <label>Email</label><input type="email" value="bismark.boateng@nexus.edu" />
+                            <label>Student ID</label><input type="text" value="NEX-2022-0847" readonly />
+                            <button class="btn btn-primary">Save Profile</button>
+                        </div>
+                        <div class="settings-card">
+                            <h3><i class="fas fa-bell" style="margin-right: 8px; color: var(--amber);"></i>Notifications</h3>
+                            <div class="toggle-row"><span>Assignment Reminders</span><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+                            <div class="toggle-row"><span>Grade Post Alerts</span><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+                            <div class="toggle-row"><span>Library Due Date Reminders</span><label class="toggle-switch"><input type="checkbox"><span class="toggle-slider"></span></label></div>
+                            <div class="toggle-row"><span>Newsletter</span><label class="toggle-switch"><input type="checkbox"><span class="toggle-slider"></span></label></div>
+                        </div>
+                        <div class="settings-card">
+                            <h3><i class="fas fa-universal-access" style="margin-right: 8px; color: var(--cyan);"></i>Accessibility</h3>
+                            <label>Font Size</label>
+                            <select id="fontSizeSelect">
+                                <option value="14px">Small</option>
+                                <option value="16px" selected>Default</option>
+                                <option value="18px">Large</option>
+                                <option value="20px">Extra Large</option>
+                            </select>
+                            <div class="toggle-row"><span>High Contrast</span><label class="toggle-switch"><input type="checkbox"><span class="toggle-slider"></span></label></div>
+                            <div class="toggle-row"><span>Reduce Animations</span><label class="toggle-switch"><input type="checkbox"><span class="toggle-slider"></span></label></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
